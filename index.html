@@ -1,0 +1,2572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jesnicom - Tecnología de Vanguardia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+    <style>
+        :root {
+            --primary: #0b2a79;
+            --primary-dark: #acbde6;
+            --primary-light: #4A7BFF;
+            --secondary: #FF6B35;
+            --dark: #2D3748;
+            --light: #F8F9FA;
+            --gray: #718096;
+            --light-gray: #E2E8F0;
+            --success: #38A169;
+            --warning: #D69E2E;
+            --danger: #E53E3E;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --radius: 8px;
+            
+            /* Colores por sección */
+            --celulares-color: #3498db;
+            --computadoras-color: #9b59b6;
+            --ofertas-color: #e74c3c;
+            --destacados-color: #f1c40f;
+            --soporte-color: #2ecc71;
+            --nosotros-color: #1abc9c;
+            --contacto-color: #e67e22;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #E55A2A;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* WhatsApp flotante */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: var(--shadow-lg);
+            z-index: 999;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #128C7E;
+        }
+
+        /* Header Styles */
+        .top-bar {
+            background-color: var(--dark);
+            color: white;
+            padding: 8px 0;
+            font-size: 0.9rem;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar-info span {
+            margin-right: 20px;
+        }
+
+        .top-bar-info i {
+            margin-right: 5px;
+            color: var(--primary-light);
+        }
+
+        .social-icons a {
+            margin-left: 15px;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--secondary);
+        }
+
+        /* Main Header */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* Search Bar */
+        .search-container {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 30px;
+            position: relative;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--light-gray);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .search-container input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(42, 91, 215, 0.1);
+        }
+
+        .search-container button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 8px 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .search-container button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Header Actions */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .action-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .action-item:hover {
+            color: var(--primary);
+        }
+
+        .action-item i {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .action-item span {
+            font-size: 0.8rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary);
+        }
+
+        .main-nav {
+            display: flex;
+            list-style: none;
+        }
+
+        .main-nav li {
+            position: relative;
+        }
+
+        .main-nav a {
+            color: white;
+            padding: 15px 20px;
+            display: block;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .main-nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: var(--shadow-lg);
+            border-radius: var(--radius);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .dropdown-menu a {
+            color: var(--dark);
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--light);
+            color: var(--primary);
+        }
+
+        .main-nav li:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        /* Sections - Cada sección con color diferente */
+        .section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        /* Sección Celulares */
+        #celulares {
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+        
+        #celulares .section-title h2 {
+            color: var(--celulares-color);
+        }
+        
+        #celulares .product-card:hover {
+            border-color: var(--celulares-color);
+        }
+
+        /* Sección Computadoras */
+        #computadoras {
+            background-color: rgba(155, 89, 182, 0.05);
+        }
+        
+        #computadoras .section-title h2 {
+            color: var(--computadoras-color);
+        }
+        
+        #computadoras .product-card:hover {
+            border-color: var(--computadoras-color);
+        }
+
+        /* Sección Ofertas */
+        #ofertas {
+            background-color: rgba(231, 76, 60, 0.05);
+        }
+        
+        #ofertas .section-title h2 {
+            color: var(--ofertas-color);
+        }
+        
+        #ofertas .product-card {
+            border: 2px solid transparent;
+        }
+        
+        #ofertas .product-card:hover {
+            border-color: var(--ofertas-color);
+        }
+
+        /* Sección Destacados */
+        #destacados {
+            background-color: rgba(241, 196, 15, 0.05);
+        }
+        
+        #destacados .section-title h2 {
+            color: var(--destacados-color);
+        }
+        
+        #destacados .product-card:hover {
+            transform: translateY(-5px) scale(1.02);
+        }
+
+        /* Sección Soporte */
+        #soporte {
+            background-color: rgba(46, 204, 113, 0.05);
+        }
+        
+        #soporte .section-title h2 {
+            color: var(--soporte-color);
+        }
+
+        /* Sección Nosotros */
+        #nosotros {
+            background-color: rgba(26, 188, 156, 0.05);
+        }
+        
+        #nosotros .section-title h2 {
+            color: var(--nosotros-color);
+        }
+
+        /* Sección Contacto */
+        #contacto {
+            background-color: rgba(230, 126, 34, 0.05);
+        }
+        
+        #contacto .section-title h2 {
+            color: var(--contacto-color);
+        }
+
+        /* Contenido de secciones adicionales */
+        .content-section {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .content-section p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .feature-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .contact-form-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--radius);
+            font-size: 1rem;
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ESTILOS DEL CARRUSEL PERSONALIZADO */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            padding: 0 50px;
+            margin: 0 -15px;
+        }
+
+        .carousel-wrapper {
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            gap: 30px;
+            padding: 10px 0;
+        }
+
+        .carousel-slide {
+            flex: 0 0 calc(100% / 4 - 30px);
+            min-width: 280px;
+        }
+
+        /* Flechas de navegación */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background-color: white;
+            border: none;
+            border-radius: 50%;
+            box-shadow: var(--shadow-lg);
+            font-size: 20px;
+            color: var(--primary);
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .carousel-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-btn.prev {
+            left: 0;
+        }
+
+        .carousel-btn.next {
+            right: 0;
+        }
+
+        .carousel-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: translateY(-50%);
+        }
+
+        .carousel-btn:disabled:hover {
+            background-color: white;
+            color: var(--primary);
+            transform: translateY(-50%);
+        }
+
+        /* Responsive para el carrusel */
+        @media (max-width: 1200px) {
+            .carousel-slide {
+                flex: 0 0 calc(100% / 3 - 30px);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .carousel-slide {
+                flex: 0 0 calc(100% / 2 - 30px);
+            }
+            
+            .carousel-container {
+                padding: 0 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .carousel-slide {
+                flex: 0 0 calc(100% - 30px);
+            }
+            
+            .carousel-container {
+                padding: 0 30px;
+            }
+            
+            .carousel-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+        }
+
+        /* Product Card Styles */
+        .product-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid transparent;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--secondary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        .product-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+
+        .product-actions {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .product-card:hover .product-actions {
+            opacity: 1;
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-category {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .product-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .product-rating {
+            color: var(--warning);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .price-current {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .price-old {
+            font-size: 1rem;
+            color: var(--gray);
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+
+        .product-card-footer {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Precio en Lempiras */
+        .price-lempiras {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        /* Promo Banner */
+        .promo-banner {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            border-radius: var(--radius);
+            margin: 40px 0;
+        }
+
+        .promo-banner h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .promo-banner p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background-color: var(--light-gray);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: var(--radius);
+            font-size: 1rem;
+        }
+
+        /* Mapa en Footer */
+        .map-container {
+            margin-top: 20px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 250px;
+            border: none;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-column p {
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-contact li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--primary-light);
+        }
+
+        .social-footer {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-footer a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        .social-footer a:hover {
+            background-color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100%;
+            background-color: white;
+            box-shadow: var(--shadow-lg);
+            z-index: 1001;
+            transition: right 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-modal.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .cart-header h3 {
+            font-size: 1.5rem;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-right: 15px;
+        }
+
+        .cart-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 1px solid var(--light-gray);
+            background-color: white;
+            cursor: pointer;
+        }
+
+        .quantity-input {
+            width: 40px;
+            text-align: center;
+            border: 1px solid var(--light-gray);
+            border-radius: 4px;
+            padding: 2px;
+        }
+
+        .remove-item {
+            color: var(--danger);
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .main-header {
+                flex-wrap: wrap;
+            }
+            
+            .search-container {
+                order: 3;
+                flex: 100%;
+                margin: 15px 0 0;
+                max-width: 100%;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar .container {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .main-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .cart-modal {
+                width: 100%;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 25px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .logo-img {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- WhatsApp flotante -->
+    <a href="https://wa.me/504TU_NUMERO" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-info">
+                <span><i class="fas fa-phone"></i> +504 9602-7960</span>
+                <span><i class="fas fa-envelope"></i> contacto@jesnicom.com</span>
+                <span><i class="fas fa-clock"></i> Lunes a Sábado: 8:00 AM - 8:00 PM</span>
+            </div>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/share/1RGn4RLHWy/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://twitter.com/jesnicom" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="https://instagram.com/jesnicom" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://tiktok.com/@jesnicom" target="_blank"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="main-header">
+                <div class="logo">
+                    <!-- Logo placeholder - puedes reemplazar con tu imagen -->
+                    <img src="logo.jpg" alt="Jesnicom Logo" class="logo-img">
+                    <div class="logo-text">
+                        <h1><span>Jesni</span>com</h1>
+                        <p>Tecnología de vanguardia</p>
+                    </div>
+                </div>
+                
+                <div class="search-container">
+                    <input type="text" placeholder="Buscar productos, marcas, categorías...">
+                    <button><i class="fas fa-search"></i> Buscar</button>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="action-item">
+                        <i class="fas fa-user"></i>
+                        <span>Mi Cuenta</span>
+                    </div>
+                    <div class="action-item">
+                        <i class="fas fa-heart"></i>
+                        <span>Favoritos</span>
+                    </div>
+                    <div class="action-item" id="cart-icon">
+                        <div style="position: relative;">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </div>
+                        <span>Carrito</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <nav>
+            <div class="container">
+                <ul class="main-nav">
+                    <li><a href="#"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li>
+                        <a href="#celulares"><i class="fas fa-mobile-alt"></i> Celulares <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu" id="celulares-dropdown">
+                            <a href="#iphone-14">Apple iPhone</a>
+                            <a href="#samsung-s23">Samsung Galaxy</a>
+                            <a href="#xiaomi">Xiaomi</a>
+                            <a href="#huawei">Huawei</a>
+                            <a href="#motorola">Motorola</a>
+                            <a href="#accesorios-cel">Accesorios</a>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#computadoras"><i class="fas fa-laptop"></i> Computadoras <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu" id="computadoras-dropdown">
+                            <a href="#macbook-pro">MacBook Pro</a>
+                            <a href="#dell-xps">Dell XPS</a>
+                            <a href="#laptops-gaming">Laptops Gaming</a>
+                            <a href="#ultrabooks">Ultrabooks</a>
+                            <a href="#monitores">Monitores</a>
+                            <a href="#perifericos">Periféricos</a>
+                        </div>
+                    </li>
+                    <li><a href="#ofertas"><i class="fas fa-bolt"></i> Ofertas</a></li>
+                    <li><a href="#destacados"><i class="fas fa-star"></i> Destacados</a></li>
+                    <li><a href="#soporte"><i class="fas fa-headset"></i> Soporte</a></li>
+                    <li><a href="#nosotros"><i class="fas fa-store"></i> Nosotros</a></li>
+                    <li><a href="#contacto"><i class="fas fa-phone-alt"></i> Contacto</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Tecnología que Inspira</h2>
+                <p>Descubre los últimos modelos de celulares y computadoras al mejor precio. En Jesnicom combinamos innovación, calidad y servicio excepcional.</p>
+                <div class="hero-buttons">
+                    <a href="#celulares" class="btn btn-primary">Ver Celulares</a>
+                    <a href="#computadoras" class="btn btn-secondary">Ver Computadoras</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Celulares con Carrusel -->
+    <section class="section" id="celulares">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fas fa-mobile-alt"></i> Celulares</h2>
+                <p>Los smartphones más avanzados con los mejores precios en Honduras</p>
+            </div>
+            
+            <!-- Carrusel de Celulares -->
+            <div class="carousel-container" id="celulares-carousel">
+                <button class="carousel-btn prev" id="celulares-prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="carousel-wrapper">
+                    <div class="carousel-track" id="celulares-track">
+                       
+                        
+                        <!-- Samsung S23 Ultra -->
+                        <div class="carousel-slide">
+                            <div class="product-card" id="samsung-s23">
+                                <div class="product-badge">Oferta</div>
+                                <div class="product-img">
+                                    <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2068&q=80" alt="Samsung Galaxy S23">
+                                    <div class="product-actions">
+                                        <div class="action-btn" title="Agregar a favoritos"><i class="far fa-heart"></i></div>
+                                        <div class="action-btn" title="Vista rápida"><i class="far fa-eye"></i></div>
+                                        <div class="action-btn add-to-cart" data-id="2" title="Agregar al carrito"><i class="fas fa-shopping-cart"></i></div>
+                                    </div>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Samsung</div>
+                                    <h3 class="product-title">Samsung Galaxy S23 Ultra 512GB</h3>
+                                    <p class="product-description">Pantalla Dynamic AMOLED, cámara de 200MP, S Pen incluido</p>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span>(94)</span>
+                                    </div>
+                                    <div class="product-price">
+                                        <div>
+                                            <span class="price-current">$1,199.99</span>
+                                            <span class="price-old">$1,299.99</span>
+                                        </div>
+                                    </div>
+                                    <span class="price-lempiras">L 29,500.00</span>
+                                    <div class="product-card-footer">
+                                        <a href="#samsung-s23" class="btn btn-outline">Ver Detalles</a>
+                                        <button class="btn btn-primary add-to-cart" data-id="2">Comprar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                            
+                  
+                        
+                        <!-- Xiaomi -->
+                        <div class="carousel-slide">
+                            <div class="product-card" id="xiaomi">
+                                <div class="product-badge">Popular</div>
+                                <div class="product-img">
+                                    <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="Xiaomi">
+                                    <div class="product-actions">
+                                        <div class="action-btn" title="Agregar a favoritos"><i class="far fa-heart"></i></div>
+                                        <div class="action-btn" title="Vista rápida"><i class="far fa-eye"></i></div>
+                                        <div class="action-btn add-to-cart" data-id="3" title="Agregar al carrito"><i class="fas fa-shopping-cart"></i></div>
+                                    </div>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Xiaomi</div>
+                                    <h3 class="product-title">Xiaomi 13 Pro 256GB</h3>
+                                    <p class="product-description">Pantalla AMOLED, cámara Leica, carga rápida 120W</p>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <span>(87)</span>
+                                    </div>
+                                    <div class="product-price">
+                                        <div>
+                                            <span class="price-current">$899.99</span>
+                                        </div>
+                                    </div>
+                                    <span class="price-lempiras">L 22,000.00</span>
+                                    <div class="product-card-footer">
+                                        <a href="#xiaomi" class="btn btn-outline">Ver Detalles</a>
+                                        <button class="btn btn-primary add-to-cart" data-id="3">Comprar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Xiaomi -->
+                        <div class="carousel-slide">
+                            <div class="product-card" id="xiaomi">
+                                <div class="product-badge">Popular</div>
+                                <div class="product-img">
+                                    <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="Xiaomi">
+                                    <div class="product-actions">
+                                        <div class="action-btn" title="Agregar a favoritos"><i class="far fa-heart"></i></div>
+                                        <div class="action-btn" title="Vista rápida"><i class="far fa-eye"></i></div>
+                                        <div class="action-btn add-to-cart" data-id="3" title="Agregar al carrito"><i class="fas fa-shopping-cart"></i></div>
+                                    </div>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Xiaomi</div>
+                                    <h3 class="product-title">Xiaomi 13 Pro 256GB</h3>
+                                    <p class="product-description">Pantalla AMOLED, cámara Leica, carga rápida 120W</p>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <span>(87)</span>
+                                    </div>
+                                    <div class="product-price">
+                                        <div>
+                                            <span class="price-current">$899.99</span>
+                                        </div>
+                                    </div>
+                                    <span class="price-lempiras">L 22,000.00</span>
+                                    <div class="product-card-footer">
+                                        <a href="#xiaomi" class="btn btn-outline">Ver Detalles</a>
+                                        <button class="btn btn-primary add-to-cart" data-id="3">Comprar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Xiaomi -->
+                        <div class="carousel-slide">
+                            <div class="product-card" id="xiaomi">
+                                <div class="product-badge">Popular</div>
+                                <div class="product-img">
+                                    <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="Xiaomi">
+                                    <div class="product-actions">
+                                        <div class="action-btn" title="Agregar a favoritos"><i class="far fa-heart"></i></div>
+                                        <div class="action-btn" title="Vista rápida"><i class="far fa-eye"></i></div>
+                                        <div class="action-btn add-to-cart" data-id="3" title="Agregar al carrito"><i class="fas fa-shopping-cart"></i></div>
+                                    </div>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Xiaomi</div>
+                                    <h3 class="product-title">Xiaomi 13 Pro 256GB</h3>
+                                    <p class="product-description">Pantalla AMOLED, cámara Leica, carga rápida 120W</p>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <span>(87)</span>
+                                    </div>
+                                    <div class="product-price">
+                                        <div>
+                                            <span class="price-current">$899.99</span>
+                                        </div>
+                                    </div>
+                                    <span class="price-lempiras">L 22,000.00</span>
+                                    <div class="product-card-footer">
+                                        <a href="#xiaomi" class="btn btn-outline">Ver Detalles</a>
+                                        <button class="btn btn-primary add-to-cart" data-id="3">Comprar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Huawei -->
+                        <div class="carousel-slide">
+                            <div class="product-card" id="huawei">
+                                <div class="product-img">
+                                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80" alt="Huawei">
+                                    <div class="product-actions">
+                                        <div class="action-btn" title="Agregar a favoritos"><i class="far fa-heart"></i></div>
+                                        <div class="action-btn" title="Vista rápida"><i class="far fa-eye"></i></div>
+                                        <div class="action-btn add-to-cart" data-id="4" title="Agregar al carrito"><i class="fas fa-shopping-cart"></i></div>
+                                    </div>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Huawei</div>
+                                    <h3 class="product-title">Huawei P60 Pro 512GB</h3>
+                                    <p class="product-description">Pantalla OLED, triple cámara Leica, carga inalámbrica</p>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span>(76)</span>
+                                    </div>
+                                    <div class="product-price">
+                                        <div>
+                                            <span class="price-current">$999.99</span>
+                                        </div>
+                                    </div>
+                                    <span class="price-lempiras">L 24,500.00</span>
+                                    <div class="product-card-footer">
+                                        <a href="#huawei" class="btn btn-outline">Ver Detalles</a>
+                                        <button class="btn btn-primary add-to-cart" data-id="4">Comprar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Motorola -->
+                        <div class="carousel-slide">
+                            <div class="product-card" id="motorola">
+                                <div class="product-badge">Nuevo</div>
+                                <div class="product-img">
+                                    <img src="https://images.unsplash.com/photo-1598327105854-c8674faddf74?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Motorola">
+                                    <div class="product-actions">
+                                        <div class="action-btn" title="Agregar a favoritos"><i class="far fa-heart"></i></div>
+                                        <div class="action-btn" title="Vista rápida"><i class="far fa-eye"></i></div>
+                                        <div class="action-btn add-to-cart" data-id="5" title="Agregar al carrito"><i class="fas fa-shopping-cart"></i></div>
+                                    </div>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Motorola</div>
+                                    <h3 class="product-title">Motorola Edge 40 Pro</h3>
+                                    <p class="product-description">Pantalla pOLED, 8GB RAM, carga rápida 125W</p>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <span>(63)</span>
+                                    </div>
+                                    <div class="product-price">
+                                        <div>
+                                            <span class="price-current">$799.99</span>
+                                        </div>
+                                    </div>
+                                    <span class="price-lempiras">L 19,600.00</span>
+                                    <div class="product-card-footer">
+                                        <a href="#motorola" class="btn btn-outline">Ver Detalles</a>
+                                        <button class="btn btn-primary add-to-cart" data-id="5">Comprar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        
+                        <!-- Accesorios Celulares -->
+                        <div class="carousel-slide">
+                            <div class="product-card" id="accesorios-cel">
+                                <div class="product-img">
+                                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2064&q=80" alt="Accesorios">
+                                    <div class="product-actions">
+                                        <div class="action-btn" title="Agregar a favoritos"><i class="far fa-heart"></i></div>
+                                        <div class="action-btn" title="Vista rápida"><i class="far fa-eye"></i></div>
+                                        <div class="action-btn add-to-cart" data-id="6" title="Agregar al carrito"><i class="fas fa-shopping-cart"></i></div>
+                                    </div>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Accesorios</div>
+                                    <h3 class="product-title">Kit Completo Accesorios</h3>
+                                    <p class="product-description">Cargador, audífonos, funda y protector de pantalla</p>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span>(203)</span>
+                                    </div>
+                                    <div class="product-price">
+                                        <div>
+                                            <span class="price-current">$49.99</span>
+                                        </div>
+                                    </div>
+                                    <span class="price-lempiras">L 1,200.00</span>
+                                    <div class="product-card-footer">
+                                        <a href="#accesorios-cel" class="btn btn-outline">Ver Detalles</a>
+                                        <button class="btn btn-primary add-to-cart" data-id="6">Comprar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="carousel-btn next" id="celulares-next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Computadoras con Carrusel -->
+    <section class="section" id="computadoras">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fas fa-laptop"></i> Computadoras</h2>
+                <p>Laptops, desktops y todo lo que necesitas para trabajo, estudio y gaming</p>
+            </div>
+            
+            <!-- Carrusel de Computadoras -->
+            <div class="carousel-container" id="computadoras-carousel">
+                <button class="carousel-btn prev" id="computadoras-prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="carousel-wrapper">
+                    <div class="carousel-track" id="computadoras-track">
+                        <!-- MacBook Pro -->
+                        <div class="carousel-slide">
+                            <div class="product-card" id="macbook-pro">
+                                <div class="product-img">
+                                    <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="MacBook Pro">
+                                    <div class="product-actions">
+                                        <div class="action-btn" title="Agregar a favoritos"><i class="far fa-heart"></i></div>
+                                        <div class="action-btn" title="Vista rápida"><i class="far fa-eye"></i></div>
+                                        <div class="action-btn add-to-cart" data-id="7" title="Agregar al carrito"><i class="fas fa-shopping-cart"></i></div>
+                                    </div>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Apple</div>
+                                    <h3 class="product-title">MacBook Pro 16" M2 Pro</h3>
+                                    <p class="product-description">Chip M2 Pro, 16GB RAM, 512GB SSD, pantalla Liquid Retina XDR</p>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <span>(76)</span>
+                                    </div>
+                                    <div class="product-price">
+                                        <div>
+                                            <span class="price-current">$2,499.99</span>
+                                        </div>
+                                    </div>
+                                    <span class="price-lempiras">L 61,500.00</span>
+                                    <div class="product-card-footer">
+                                        <a href="#macbook-pro" class="btn btn-outline">Ver Detalles</a>
+                                        <button class="btn btn-primary add-to-cart" data-id="7">Comprar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Dell XPS -->
+                        <div class="carousel-slide">
+                            <div class="product-card" id="dell-xps">
+                                <div class="product-badge">Más Vendido</div>
+                                <div class="product-img">
+                                    <img src="https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="Dell XPS">
+                                    <div class="product-actions">
+                                        <div class="action-btn" title="Agregar a favoritos"><i class="far fa-heart"></i></div>
+                                        <div class="action-btn" title="Vista rápida"><i class="far fa-eye"></i></div>
+                                        <div class="action-btn add-to-cart" data-id="8" title="Agregar al carrito"><i class="fas fa-shopping-cart"></i></div>
+                                    </div>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Dell</div>
+                                    <h3 class="product-title">Dell XPS 15 9520</h3>
+                                    <p class="product-description">Intel i7, 16GB RAM, RTX 3050 Ti, pantalla 3.5K OLED</p>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span>(112)</span>
+                                    </div>
+                                    <div class="product-price">
+                                        <div>
+                                            <span class="price-current">$1,899.99</span>
+                                            <span class="price-old">$2,099.99</span>
+                                        </div>
+                                    </div>
+                                    <span class="price-lempiras">L 46,500.00</span>
+                                    <div class="product-card-footer">
+                                        <a href="#dell-xps" class="btn btn-outline">Ver Detalles</a>
+                                        <button class="btn btn-primary add-to-cart" data-id="8">Comprar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Laptop Gaming -->
+                        <div class="carousel-slide">
+                            <div class="product-card" id="laptops-gaming">
+                                <div class="product-badge">Gaming</div>
+                                <div class="product-img">
+                                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="Laptop Gaming">
+                                    <div class="product-actions">
+                                        <div class="action-btn" title="Agregar a favoritos"><i class="far fa-heart"></i></div>
+                                        <div class="action-btn" title="Vista rápida"><i class="far fa-eye"></i></div>
+                                        <div class="action-btn add-to-cart" data-id="9" title="Agregar al carrito"><i class="fas fa-shopping-cart"></i></div>
+                                    </div>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">ASUS</div>
+                                    <h3 class="product-title">ASUS ROG Zephyrus G15</h3>
+                                    <p class="product-description">Ryzen 9, 32GB RAM, RTX 4070, 1TB SSD, 240Hz</p>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span>(68)</span>
+                                    </div>
+                                    <div class="product-price">
+                                        <div>
+                                            <span class="price-current">$2,199.99</span>
+                                        </div>
+                                    </div>
+                                    <span class="price-lempiras">L 54,000.00</span>
+                                    <div class="product-card-footer">
+                                        <a href="#laptops-gaming" class="btn btn-outline">Ver Detalles</a>
+                                        <button class="btn btn-primary add-to-cart" data-id="9">Comprar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Ultrabook -->
+                        <div class="carousel-slide">
+                            <div class="product-card" id="ultrabooks">
+                                <div class="product-img">
+                                    <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Ultrabook">
+                                    <div class="product-actions">
+                                        <div class="action-btn" title="Agregar a favoritos"><i class="far fa-heart"></i></div>
+                                        <div class="action-btn" title="Vista rápida"><i class="far fa-eye"></i></div>
+                                        <div class="action-btn add-to-cart" data-id="10" title="Agregar al carrito"><i class="fas fa-shopping-cart"></i></div>
+                                    </div>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">HP</div>
+                                    <h3 class="product-title">HP Spectre x360 14</h3>
+                                    <p class="product-description">Intel i7, 16GB RAM, 1TB SSD, pantalla OLED táctil</p>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span>(91)</span>
+                                    </div>
+                                    <div class="product-price">
+                                        <div>
+                                            <span class="price-current">$1,499.99</span>
+                                        </div>
+                                    </div>
+                                    <span class="price-lempiras">L 36,800.00</span>
+                                    <div class="product-card-footer">
+                                        <a href="#ultrabooks" class="btn btn-outline">Ver Detalles</a>
+                                        <button class="btn btn-primary add-to-cart" data-id="10">Comprar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Monitor Gaming -->
+                        <div class="carousel-slide">
+                            <div class="product-card" id="monitores">
+                                <div class="product-img">
+                                    <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2067&q=80" alt="Monitor">
+                                    <div class="product-actions">
+                                        <div class="action-btn" title="Agregar a favoritos"><i class="far fa-heart"></i></div>
+                                        <div class="action-btn" title="Vista rápida"><i class="far fa-eye"></i></div>
+                                        <div class="action-btn add-to-cart" data-id="11" title="Agregar al carrito"><i class="fas fa-shopping-cart"></i></div>
+                                    </div>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Monitores</div>
+                                    <h3 class="product-title">Monitor Gaming 27" 144Hz</h3>
+                                    <p class="product-description">QHD, 1ms, FreeSync, HDR400, ajuste de altura</p>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span>(142)</span>
+                                    </div>
+                                    <div class="product-price">
+                                        <div>
+                                            <span class="price-current">$349.99</span>
+                                        </div>
+                                    </div>
+                                    <span class="price-lempiras">L 8,600.00</span>
+                                    <div class="product-card-footer">
+                                        <a href="#monitores" class="btn btn-outline">Ver Detalles</a>
+                                        <button class="btn btn-primary add-to-cart" data-id="11">Comprar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Periféricos -->
+                        <div class="carousel-slide">
+                            <div class="product-card" id="perifericos">
+                                <div class="product-badge">Combo</div>
+                                <div class="product-img">
+                                    <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="Periféricos">
+                                    <div class="product-actions">
+                                        <div class="action-btn" title="Agregar a favoritos"><i class="far fa-heart"></i></div>
+                                        <div class="action-btn" title="Vista rápida"><i class="far fa-eye"></i></div>
+                                        <div class="action-btn add-to-cart" data-id="12" title="Agregar al carrito"><i class="fas fa-shopping-cart"></i></div>
+                                    </div>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Periféricos</div>
+                                    <h3 class="product-title">Kit Gaming RGB Pro</h3>
+                                    <p class="product-description">Teclado, mouse y mousepad RGB, auriculares gaming</p>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span>(178)</span>
+                                    </div>
+                                    <div class="product-price">
+                                        <div>
+                                            <span class="price-current">$199.99</span>
+                                            <span class="price-old">$249.99</span>
+                                        </div>
+                                    </div>
+                                    <span class="price-lempiras">L 4,900.00</span>
+                                    <div class="product-card-footer">
+                                        <a href="#perifericos" class="btn btn-outline">Ver Detalles</a>
+                                        <button class="btn btn-primary add-to-cart" data-id="12">Comprar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="carousel-btn next" id="computadoras-next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Otras secciones (se mantienen igual) -->
+    <!-- Sección Ofertas -->
+    <section class="section" id="ofertas">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fas fa-bolt"></i> Ofertas Especiales</h2>
+                <p>Descuentos increíbles en productos seleccionados. ¡Aprovecha ahora!</p>
+            </div>
+            
+            <div class="promo-banner">
+                <h2>Gran Liquidación de Verano</h2>
+                <p>Hasta 40% de descuento en celulares y computadoras seleccionadas. Oferta válida hasta el 31 de agosto.</p>
+                <a href="#ofertas" class="btn btn-secondary" style="font-size: 1.1rem;">Ver Todas las Ofertas</a>
+            </div>
+            
+            <div class="content-section">
+                <h3 style="text-align: center; margin-bottom: 30px;">Ofertas Destacadas</h3>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-percentage"></i>
+                        <h4>Descuentos en Línea</h4>
+                        <p>Cupones exclusivos para compras online</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-shipping-fast"></i>
+                        <h4>Envío Gratis</h4>
+                        <p>En compras superiores a L 5,000</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-gift"></i>
+                        <h4>Regalos Incluidos</h4>
+                        <p>Accesorios gratis con tu compra</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Destacados -->
+    <section class="section" id="destacados">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fas fa-star"></i> Productos Destacados</h2>
+                <p>Los productos mejor valorados por nuestros clientes</p>
+            </div>
+            
+            <div class="content-section">
+                <h3 style="text-align: center; margin-bottom: 30px;">Lo Más Popular</h3>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-crown"></i>
+                        <h4>Mejor Calidad-Precio</h4>
+                        <p>Productos con mejores reseñas</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-fire"></i>
+                        <h4>Tendencia del Mes</h4>
+                        <p>Lo más buscado por nuestros clientes</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-award"></i>
+                        <h4>Premiados</h4>
+                        <p>Reconocidos por expertos en tecnología</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Soporte -->
+    <section class="section" id="soporte">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fas fa-headset"></i> Soporte Técnico</h2>
+                <p>Estamos aquí para ayudarte con cualquier problema o duda</p>
+            </div>
+            
+            <div class="content-section">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-tools"></i>
+                        <h4>Reparación</h4>
+                        <p>Servicio técnico especializado</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Garantía</h4>
+                        <p>Hasta 2 años en productos seleccionados</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-question-circle"></i>
+                        <h4>Asesoría</h4>
+                        <p>Ayuda para elegir el producto ideal</p>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 40px; margin-bottom: 20px;">Preguntas Frecuentes</h3>
+                <div style="background-color: white; padding: 20px; border-radius: var(--radius); box-shadow: var(--shadow);">
+                    <p><strong>¿Cuál es el tiempo de entrega?</strong><br>De 2 a 5 días hábiles dentro del área metropolitana.</p>
+                    <p><strong>¿Ofrecen garantía?</strong><br>Sí, todos nuestros productos tienen garantía del fabricante.</p>
+                    <p><strong>¿Puedo devolver un producto?</strong><br>Sí, dentro de los primeros 15 días si está en perfecto estado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Nosotros -->
+    <section class="section" id="nosotros">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fas fa-store"></i> Sobre Nosotros</h2>
+                <p>Conoce más sobre Jesnicom y nuestra misión</p>
+            </div>
+            
+            <div class="content-section">
+                <h3 style="text-align: center; margin-bottom: 30px;">Nuestra Historia</h3>
+                <p>Jesnicom nació en 2015 con el objetivo de brindar tecnología de calidad a precios accesibles para los hondureños. Comenzamos como un pequeño local y hoy somos una de las tiendas de tecnología más confiables del país.</p>
+                
+                <div class="features-grid" style="margin-top: 40px;">
+                    <div class="feature-card">
+                        <i class="fas fa-bullseye"></i>
+                        <h4>Misión</h4>
+                        <p>Proveer tecnología innovadora con el mejor servicio</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-eye"></i>
+                        <h4>Visión</h4>
+                        <p>Ser la tienda de tecnología líder en Honduras</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-handshake"></i>
+                        <h4>Valores</h4>
+                        <p>Honestidad, calidad y servicio al cliente</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section class="section" id="contacto">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fas fa-phone-alt"></i> Contacto</h2>
+                <p>Estamos aquí para atenderte. ¡Contáctanos!</p>
+            </div>
+            
+            <div class="contact-form-container">
+                <h3 style="text-align: center; margin-bottom: 30px;">Envíanos un Mensaje</h3>
+                <form class="contact-form" id="contactForm">
+                    <input type="text" placeholder="Tu nombre" required>
+                    <input type="email" placeholder="Tu correo electrónico" required>
+                    <input type="tel" placeholder="Tu teléfono">
+                    <textarea placeholder="Tu mensaje" required></textarea>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Mensaje</button>
+                </form>
+            </div>
+            
+            <div class="features-grid" style="margin-top: 40px;">
+                <div class="feature-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h4>Visítanos</h4>
+                    <p>Centro Comercial Metroplaza, Tegucigalpa</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-phone"></i>
+                    <h4>Llámanos</h4>
+                    <p>+504 2222-3333</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-envelope"></i>
+                    <h4>Escríbenos</h4>
+                    <p>contacto@jesnicom.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="section-title">
+                <h2>Mantente Informado</h2>
+                <p>Suscríbete a nuestro newsletter y recibe las últimas ofertas y novedades tecnológicas</p>
+            </div>
+            
+            <form class="newsletter-form">
+                <input type="email" placeholder="Tu correo electrónico" required>
+                <button type="submit" class="btn btn-primary">Suscribirse</button>
+            </form>
+        </div>
+    </section>
+
+        <section class="location">
+    <div class="container">
+        <div class="section-title">
+            <h2>Nuestra Ubicación</h2>
+            <p>Encuéntranos fácilmente en el mapa. Estamos ubicados en un lugar accesible para todos nuestros clientes.</p>
+        </div>
+
+        <div class="location-map">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15475.034421602139!2d-88.0411982!3d14.150284549999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f6505bc45e5d747%3A0x4db59d87d5ac0bc6!2sParque%20Soberan%C3%ADa!5e0!3m2!1ses!2shn!4v1765570864564!5m2!1ses!2shn" 
+                width="100%" 
+                height="450" 
+                style="border:0; border-radius:12px;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="logo" style="margin-bottom: 20px;">
+                        <!-- Logo en footer -->
+                        <img src="https://cdn-icons-png.flaticon.com/512/891/891419.png" alt="Jesnicom Logo" class="logo-img" style="width: 50px; height: 50px;">
+                        <div class="logo-text">
+                            <h1 style="color: white; font-size: 1.5rem;"><span>Jesni</span>com</h1>
+                        </div>
+                    </div>
+                    <p>Jesnicom es tu tienda de confianza para productos tecnológicos. Ofrecemos los últimos modelos de celulares y computadoras con garantía y servicio postventa.</p>
+                    <div class="social-footer">
+                        <a href="https://www.facebook.com/share/1RGn4RLHWy/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com/jesnicom" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com/jesnicom" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://tiktok.com/@jesnicom" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#celulares">Celulares</a></li>
+                        <li><a href="#computadoras">Computadoras</a></li>
+                        <li><a href="#ofertas">Ofertas</a></li>
+                        <li><a href="#destacados">Destacados</a></li>
+                        <li><a href="#soporte">Soporte</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Categorías</h3>
+                    <ul class="footer-links">
+                        <li><a href="#iphone-14">Apple iPhone</a></li>
+                        <li><a href="#samsung-s23">Samsung Galaxy</a></li>
+                        <li><a href="#xiaomi">Xiaomi</a></li>
+                        <li><a href="#laptops-gaming">Laptops Gaming</a></li>
+                        <li><a href="#monitores">Monitores</a></li>
+                        <li><a href="#perifericos">Periféricos</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contacto y Ubicación</h3>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Parque Soberanía, Tegucigalpa, Honduras</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+504 2222-3333</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>contacto@jesnicom.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Lunes a Sábado: 9:00 AM - 8:00 PM<br>Domingo: 10:00 AM - 6:00 PM</span>
+                        </li>
+                    </ul>
+                    
+                    
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <div class="container">
+                <p>&copy; 2023 Jesnicom. Todos los derechos reservados. | <a href="#" style="color: #aaa;">Política de Privacidad</a> | <a href="#" style="color: #aaa;">Términos y Condiciones</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-header">
+            <h3>Mi Carrito</h3>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be added here dynamically -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">L 0.00</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; padding: 15px;">Proceder al Pago</button>
+            <button class="btn btn-outline" style="width: 100%; margin-top: 10px;">Seguir Comprando</button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <script>
+        // Sistema de carrusel personalizado
+        class Carousel {
+            constructor(containerId) {
+                this.container = document.getElementById(containerId);
+                this.track = this.container.querySelector('.carousel-track');
+                this.slides = Array.from(this.track.querySelectorAll('.carousel-slide'));
+                this.prevBtn = this.container.querySelector('.carousel-btn.prev');
+                this.nextBtn = this.container.querySelector('.carousel-btn.next');
+                this.currentIndex = 0;
+                
+                // Calcular el ancho de cada slide
+                this.slideWidth = this.slides[0].offsetWidth + 30; // +30 por el gap
+                
+                // Configurar tamaño del track
+                this.track.style.width = `${this.slides.length * this.slideWidth}px`;
+                
+                // Event listeners
+                this.prevBtn.addEventListener('click', () => this.prev());
+                this.nextBtn.addEventListener('click', () => this.next());
+                
+                // Actualizar estado inicial
+                this.updateButtons();
+                
+                // Ajustar en redimensionamiento
+                window.addEventListener('resize', () => this.handleResize());
+                
+                // Permitir arrastre en móviles
+                this.setupTouchEvents();
+            }
+            
+            handleResize() {
+                // Recalcular ancho del slide después del resize
+                this.slideWidth = this.slides[0].offsetWidth + 30;
+                this.track.style.width = `${this.slides.length * this.slideWidth}px`;
+                this.goToSlide(this.currentIndex);
+            }
+            
+            setupTouchEvents() {
+                let startX = 0;
+                let currentX = 0;
+                let isDragging = false;
+                
+                this.track.addEventListener('touchstart', (e) => {
+                    startX = e.touches[0].clientX;
+                    isDragging = true;
+                    this.track.style.transition = 'none';
+                });
+                
+                this.track.addEventListener('touchmove', (e) => {
+                    if (!isDragging) return;
+                    currentX = e.touches[0].clientX;
+                    const diff = currentX - startX;
+                    this.track.style.transform = `translateX(${-this.currentIndex * this.slideWidth + diff}px)`;
+                });
+                
+                this.track.addEventListener('touchend', (e) => {
+                    if (!isDragging) return;
+                    isDragging = false;
+                    this.track.style.transition = 'transform 0.5s ease-in-out';
+                    
+                    const diff = currentX - startX;
+                    const threshold = this.slideWidth / 3;
+                    
+                    if (Math.abs(diff) > threshold) {
+                        if (diff > 0 && this.currentIndex > 0) {
+                            this.prev();
+                        } else if (diff < 0 && this.currentIndex < this.slides.length - this.getVisibleSlides()) {
+                            this.next();
+                        } else {
+                            this.goToSlide(this.currentIndex);
+                        }
+                    } else {
+                        this.goToSlide(this.currentIndex);
+                    }
+                });
+            }
+            
+            getVisibleSlides() {
+                const containerWidth = this.container.offsetWidth;
+                const slideWidth = this.slides[0].offsetWidth + 30;
+                return Math.floor(containerWidth / slideWidth);
+            }
+            
+            prev() {
+                if (this.currentIndex > 0) {
+                    this.currentIndex--;
+                    this.goToSlide(this.currentIndex);
+                    this.updateButtons();
+                }
+            }
+            
+            next() {
+                const maxIndex = this.slides.length - this.getVisibleSlides();
+                if (this.currentIndex < maxIndex) {
+                    this.currentIndex++;
+                    this.goToSlide(this.currentIndex);
+                    this.updateButtons();
+                }
+            }
+            
+            goToSlide(index) {
+                this.track.style.transform = `translateX(${-index * this.slideWidth}px)`;
+            }
+            
+            updateButtons() {
+                const maxIndex = this.slides.length - this.getVisibleSlides();
+                
+                // Actualizar estado de botones
+                this.prevBtn.disabled = this.currentIndex === 0;
+                this.nextBtn.disabled = this.currentIndex >= maxIndex;
+                
+                // Agregar/remover clase disabled
+                if (this.prevBtn.disabled) {
+                    this.prevBtn.classList.add('disabled');
+                } else {
+                    this.prevBtn.classList.remove('disabled');
+                }
+                
+                if (this.nextBtn.disabled) {
+                    this.nextBtn.classList.add('disabled');
+                } else {
+                    this.nextBtn.classList.remove('disabled');
+                }
+            }
+        }
+
+        // Inicializar carruseles cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar carruseles
+            const celularesCarousel = new Carousel('celulares-carousel');
+            const computadorasCarousel = new Carousel('computadoras-carousel');
+            
+            // Carrito de compras
+            const cartIcon = document.getElementById('cart-icon');
+            const cartModal = document.getElementById('cart-modal');
+            const closeCart = document.getElementById('close-cart');
+            const overlay = document.getElementById('overlay');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            const cartCount = document.querySelector('.cart-count');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            
+            // Productos disponibles con precios en Lempiras
+            const products = {
+                1: { 
+                    id: 1, 
+                    name: 'iPhone 14 Pro Max 256GB', 
+                    price: 1299.99,
+                    lempiras: 32000,
+                    image: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80' 
+                },
+                2: { 
+                    id: 2, 
+                    name: 'Samsung Galaxy S23 Ultra 512GB', 
+                    price: 1199.99,
+                    lempiras: 29500,
+                    image: 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80' 
+                },
+                3: { 
+                    id: 3, 
+                    name: 'Xiaomi 13 Pro 256GB', 
+                    price: 899.99,
+                    lempiras: 22000,
+                    image: 'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80' 
+                },
+                4: { 
+                    id: 4, 
+                    name: 'Huawei P60 Pro 512GB', 
+                    price: 999.99,
+                    lempiras: 24500,
+                    image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80' 
+                },
+                5: { 
+                    id: 5, 
+                    name: 'Motorola Edge 40 Pro', 
+                    price: 799.99,
+                    lempiras: 19600,
+                    image: 'https://images.unsplash.com/photo-1598327105854-c8674faddf74?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80' 
+                },
+                6: { 
+                    id: 6, 
+                    name: 'Kit Completo Accesorios', 
+                    price: 49.99,
+                    lempiras: 1200,
+                    image: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80' 
+                },
+                7: { 
+                    id: 7, 
+                    name: 'MacBook Pro 16" M2 Pro', 
+                    price: 2499.99,
+                    lempiras: 61500,
+                    image: 'https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80' 
+                },
+                8: { 
+                    id: 8, 
+                    name: 'Dell XPS 15 9520', 
+                    price: 1899.99,
+                    lempiras: 46500,
+                    image: 'https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80' 
+                },
+                9: { 
+                    id: 9, 
+                    name: 'ASUS ROG Zephyrus G15', 
+                    price: 2199.99,
+                    lempiras: 54000,
+                    image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80' 
+                },
+                10: { 
+                    id: 10, 
+                    name: 'HP Spectre x360 14', 
+                    price: 1499.99,
+                    lempiras: 36800,
+                    image: 'https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80' 
+                },
+                11: { 
+                    id: 11, 
+                    name: 'Monitor Gaming 27" 144Hz', 
+                    price: 349.99,
+                    lempiras: 8600,
+                    image: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80' 
+                },
+                12: { 
+                    id: 12, 
+                    name: 'Kit Gaming RGB Pro', 
+                    price: 199.99,
+                    lempiras: 4900,
+                    image: 'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80' 
+                }
+            };
+            
+            // Carrito inicial vacío
+            let cart = [];
+            
+            // Actualizar carrito
+            function updateCart() {
+                // Limpiar carrito
+                cartItems.innerHTML = '';
+                
+                let total = 0;
+                let count = 0;
+                
+                // Agregar productos al carrito
+                cart.forEach(item => {
+                    const product = products[item.id];
+                    const itemTotal = product.lempiras * item.quantity;
+                    total += itemTotal;
+                    count += item.quantity;
+                    
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `
+                        <div class="cart-item-img">
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${product.name}</div>
+                            <div class="cart-item-price">L ${product.lempiras.toLocaleString('es-HN')}</div>
+                            <div class="cart-item-actions">
+                                <button class="quantity-btn minus" data-id="${product.id}">-</button>
+                                <input type="text" class="quantity-input" value="${item.quantity}" data-id="${product.id}">
+                                <button class="quantity-btn plus" data-id="${product.id}">+</button>
+                                <button class="remove-item" data-id="${product.id}"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    `;
+                    cartItems.appendChild(cartItem);
+                });
+                
+                // Actualizar total y contador
+                cartTotal.textContent = `L ${total.toLocaleString('es-HN', {minimumFractionDigits: 2})}`;
+                cartCount.textContent = count;
+                
+                // Agregar event listeners a los botones del carrito
+                document.querySelectorAll('.quantity-btn.minus').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = parseInt(this.getAttribute('data-id'));
+                        updateQuantity(id, -1);
+                    });
+                });
+                
+                document.querySelectorAll('.quantity-btn.plus').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = parseInt(this.getAttribute('data-id'));
+                        updateQuantity(id, 1);
+                    });
+                });
+                
+                document.querySelectorAll('.remove-item').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = parseInt(this.getAttribute('data-id'));
+                        removeFromCart(id);
+                    });
+                });
+            }
+            
+            // Actualizar cantidad
+            function updateQuantity(productId, change) {
+                const itemIndex = cart.findIndex(item => item.id === productId);
+                
+                if (itemIndex !== -1) {
+                    cart[itemIndex].quantity += change;
+                    
+                    if (cart[itemIndex].quantity <= 0) {
+                        cart.splice(itemIndex, 1);
+                    }
+                    
+                    updateCart();
+                }
+            }
+            
+            // Eliminar producto
+            function removeFromCart(productId) {
+                cart = cart.filter(item => item.id !== productId);
+                updateCart();
+            }
+            
+            // Agregar producto
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    const product = products[productId];
+                    
+                    // Verificar si ya está en el carrito
+                    const existingItem = cart.find(item => item.id === productId);
+                    
+                    if (existingItem) {
+                        existingItem.quantity += 1;
+                    } else {
+                        cart.push({
+                            id: productId,
+                            quantity: 1
+                        });
+                    }
+                    
+                    updateCart();
+                    
+                    // Mostrar notificación
+                    showNotification(`${product.name} agregado al carrito`);
+                    
+                    // Abrir carrito si es un botón grande
+                    if (this.classList.contains('btn-primary')) {
+                        openCart();
+                    }
+                });
+            });
+            
+            // Abrir carrito
+            function openCart() {
+                cartModal.classList.add('open');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            // Cerrar carrito
+            function closeCartModal() {
+                cartModal.classList.remove('open');
+                overlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            
+            // Mostrar notificación
+            function showNotification(message) {
+                // Crear elemento de notificación
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background-color: var(--success);
+                    color: white;
+                    padding: 15px 20px;
+                    border-radius: var(--radius);
+                    box-shadow: var(--shadow-lg);
+                    z-index: 10000;
+                    transform: translateX(150%);
+                    transition: transform 0.3s;
+                `;
+                notification.textContent = message;
+                document.body.appendChild(notification);
+                
+                // Animar entrada
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(0)';
+                }, 10);
+                
+                // Animar salida después de 3 segundos
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(150%)';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            }
+            
+            // Event listeners
+            cartIcon.addEventListener('click', openCart);
+            closeCart.addEventListener('click', closeCartModal);
+            overlay.addEventListener('click', closeCartModal);
+            
+            // Botón "Seguir comprando" en el carrito
+            document.querySelector('.cart-footer .btn-outline').addEventListener('click', closeCartModal);
+            
+            // Inicializar carrito
+            updateCart();
+            
+            // Formulario de contacto
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                showNotification('¡Mensaje enviado! Te contactaremos pronto.');
+                this.reset();
+            });
+            
+            // Formulario de newsletter
+            document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input[type="email"]').value;
+                showNotification(`¡Gracias por suscribirte con ${email}!`);
+                this.reset();
+            });
+            
+            // Smooth scroll para enlaces internos
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        e.preventDefault();
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Enlaces del menú desplegable que llevan a productos específicos
+            document.querySelectorAll('.dropdown-menu a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId && targetId.startsWith('#')) {
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            e.preventDefault();
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 100,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
